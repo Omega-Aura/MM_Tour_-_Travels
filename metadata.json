@@ -1,0 +1,6 @@
+{
+  "name": "MM Tour and Travels",
+  "description": "Premium, stress-free travel experiences across India and beyond since 1998.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

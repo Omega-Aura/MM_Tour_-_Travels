@@ -1,0 +1,234 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ============================================
+   DESIGN TOKENS
+   ============================================ */
+@theme {
+  /* Dark-first palette */
+  --color-mm-dark:        #080c14;
+  --color-mm-surface:     #0f1622;
+  --color-mm-surface-2:   #161e2e;
+  --color-mm-border:      #1e2d45;
+  --color-mm-muted:       #8a9bb5;
+  --color-mm-text:        #dce8f5;
+
+  /* Gold spectrum */
+  --color-mm-gold:        #c9a227;
+  --color-mm-gold-light:  #f0d060;
+  --color-mm-gold-dim:    #7a6015;
+
+  /* Legacy (kept for gradual removal) */
+  --color-luxury-navy:       #0A192F;
+  --color-luxury-gold:       #c9a227;
+  --color-luxury-gold-hover: #f0d060;
+  --color-luxury-base:       #F8F9FA;
+  --color-luxury-sage:       #E8ECE9;
+  --color-luxury-text:       #2C3E50;
+
+  /* Fonts */
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-sans:  "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ============================================
+   GLOBAL BASE
+   ============================================ */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-mm-dark);
+    color: var(--color-mm-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--color-mm-dark); }
+  ::-webkit-scrollbar-thumb { background: var(--color-mm-gold-dim); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-mm-gold); }
+
+  ::selection { background: var(--color-mm-gold); color: var(--color-mm-dark); }
+}
+
+/* ============================================
+   KEYFRAMES
+   ============================================ */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 162, 39, 0); }
+  50%       { box-shadow: 0 0 20px 4px rgba(201, 162, 39, 0.25); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(201,162,39,0.2); }
+  50%       { border-color: rgba(201,162,39,0.6); }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Gold shimmer text */
+.text-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--color-mm-gold) 0%,
+    var(--color-mm-gold-light) 40%,
+    var(--color-mm-gold) 60%,
+    var(--color-mm-gold-light) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+/* Fade-up on scroll (JS adds .is-visible) */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(15, 22, 34, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(201, 162, 39, 0.15);
+  border-radius: 2px;
+}
+
+/* Gold border animate */
+.border-gold-animate {
+  animation: borderGlow 3s ease-in-out infinite;
+}
+
+/* Marquee wrapper */
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Gold gradient button */
+.btn-gold {
+  background: linear-gradient(135deg, var(--color-mm-gold) 0%, var(--color-mm-gold-light) 50%, var(--color-mm-gold) 100%);
+  background-size: 200% auto;
+  color: var(--color-mm-dark);
+  font-weight: 600;
+  font-family: var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  transition: background-position 0.4s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-gold:hover {
+  background-position: right center;
+  box-shadow: 0 8px 32px rgba(201, 162, 39, 0.35);
+  transform: translateY(-1px);
+}
+
+/* Ghost button */
+.btn-ghost {
+  border: 1px solid rgba(201, 162, 39, 0.4);
+  color: rgba(220, 232, 245, 0.9);
+  font-family: var(--font-sans);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 500;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+.btn-ghost:hover {
+  border-color: var(--color-mm-gold);
+  background: rgba(201, 162, 39, 0.08);
+  color: var(--color-mm-gold-light);
+}
+
+/* Section label */
+.section-label {
+  color: var(--color-mm-gold);
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+/* Divider */
+.gold-divider {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-mm-gold), transparent);
+  margin: 0 auto;
+}
+
+/* Hover underline slide */
+.nav-link-hover {
+  position: relative;
+}
+.nav-link-hover::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--color-mm-gold);
+  transition: width 0.3s ease;
+}
+.nav-link-hover:hover::after,
+.nav-link-hover.active::after {
+  width: 100%;
+}
+
+/* Glow ring on hover */
+.glow-hover {
+  transition: box-shadow 0.4s ease;
+}
+.glow-hover:hover {
+  box-shadow: 0 0 30px rgba(201, 162, 39, 0.2), 0 0 60px rgba(201, 162, 39, 0.06);
+}
+
+/* Page section spacing */
+.section-pad {
+  padding-top: 7rem;
+  padding-bottom: 7rem;
+}
