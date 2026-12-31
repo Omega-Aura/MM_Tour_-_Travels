@@ -13,6 +13,7 @@ const imageModules = import.meta.glob<string>('../assets/gallery/*/*.webp', {
 const categoryLabels: Record<string, string> = {
   simla:   'Shimla',
   kashmir: 'Kashmir',
+  kerela:  'Kerala',
 };
 
 const toLabel = (slug: string) =>
