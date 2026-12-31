@@ -25,14 +25,14 @@ const contactInfo = [
   {
     icon: Phone,
     title: 'Direct Phone',
-    content: '+91 93334 13730',
-    link: 'tel:+919333413730',
+    content: '+91 93334 13730\n+91 90930 30700',
+    links: ['tel:+919333413730', 'tel:+919093030700'],
   },
   {
     icon: MessageCircle,
     title: 'Priority WhatsApp',
     content: 'Click to Chat: +91 94340 26701',
-    link: 'https://wa.me/919434026701',
+    links: ['https://wa.me/919434026701'],
     isWhatsApp: true,
   },
   {
@@ -92,7 +92,7 @@ export default function Contact() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 xl:gap-20">
 
           {/* ── Left: Contact info ── */}
-          <div ref={infoRef} className="fade-up">
+          <div ref={infoRef} className="fade-up flex flex-col">
             <span className="section-label mb-3 block">Let's Connect</span>
             <h2
               className="font-serif text-3xl font-light mb-10"
@@ -101,13 +101,13 @@ export default function Contact() {
               Direct Access to Your Concierge.
             </h2>
 
-            <div className="space-y-6">
+            <div className="flex-1 flex flex-col gap-6">
               {contactInfo.map((item, i) => {
                 const Icon = item.icon;
                 return (
                   <div
                     key={i}
-                    className="glass-card p-6 flex items-start gap-5 group glow-hover transition-all duration-400"
+                    className="glass-card p-6 flex-1 flex items-center gap-5 group glow-hover transition-all duration-400"
                   >
                     <div
                       className="w-12 h-12 shrink-0 flex items-center justify-center rounded-full transition-all duration-400 group-hover:border-[rgba(201,162,39,0.45)]"
@@ -121,21 +121,22 @@ export default function Contact() {
                       <h4 className="text-sm font-semibold mb-1.5" style={{ color: 'rgba(220,232,245,0.85)' }}>
                         {item.title}
                       </h4>
-                      {item.link ? (
-                        <a
-                          href={item.link}
-                          target={item.isWhatsApp ? '_blank' : undefined}
-                          rel="noopener noreferrer"
-                          className="text-sm font-light whitespace-pre-line transition-colors hover:text-[#c9a227]"
-                          style={{ color: 'rgba(138,155,181,0.75)' }}
-                        >
-                          {item.content}
-                        </a>
-                      ) : (
-                        <p className="text-sm font-light whitespace-pre-line" style={{ color: 'rgba(138,155,181,0.75)' }}>
-                          {item.content}
-                        </p>
-                      )}
+                      <p className="text-sm font-light leading-relaxed" style={{ color: 'rgba(138,155,181,0.75)' }}>
+                        {item.content.split('\n').map((line, j) => (
+                          <span key={j} className="block">
+                            {item.links?.[j] ? (
+                              <a
+                                href={item.links[j]}
+                                target={item.isWhatsApp ? '_blank' : undefined}
+                                rel="noopener noreferrer"
+                                className="transition-colors hover:text-[#c9a227]"
+                              >
+                                {line}
+                              </a>
+                            ) : line}
+                          </span>
+                        ))}
+                      </p>
                       {item.badge && (
                         <span
                           className="inline-block mt-3 text-[10px] font-semibold tracking-[0.18em] uppercase px-3 py-1 rounded-full"
@@ -155,12 +156,12 @@ export default function Contact() {
           <div ref={waRef} className="fade-up flex flex-col gap-6">
 
             {/* Main WhatsApp card */}
-            <div className="glass-card overflow-hidden">
+            <div className="glass-card overflow-hidden flex-1 flex flex-col">
               {/* Green top bar */}
               <div className="h-1 w-full" style={{
                 background: 'linear-gradient(90deg, #128c7e, #25d366, #128c7e)'
               }} />
-              <div className="p-10 text-center flex flex-col items-center gap-6">
+              <div className="flex-1 p-10 text-center flex flex-col items-center justify-center gap-6">
 
                 {/* WhatsApp icon badge */}
                 <div
@@ -266,8 +267,9 @@ export default function Contact() {
                       (e.currentTarget as HTMLAnchorElement).style.color = 'rgba(138,155,181,0.7)';
                     }}
                   >
-                    <svg viewBox="0 0 32 32" width="13" height="13" fill="none">
-                      <path d="M16 2C8.268 2 2 8.268 2 16c0 2.49.672 4.823 1.845 6.83L2 30l7.38-1.822A13.938 13.938 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2z" fill="#25d366" fillOpacity="0.7"/>
+                    <svg viewBox="0 0 32 32" width="15" height="15" fill="none" className="shrink-0">
+                      <path d="M16 2C8.268 2 2 8.268 2 16c0 2.49.672 4.823 1.845 6.83L2 30l7.38-1.822A13.938 13.938 0 0016 30c7.732 0 14-6.268 14-14S23.732 2 16 2z" fill="#25d366"/>
+                      <path d="M23.003 19.77c-.316-.158-1.87-.922-2.16-1.027-.29-.105-.502-.158-.713.158-.21.316-.818 1.027-.1 1.343-.29.316-.58.357-.896.199-.316-.158-1.334-.492-2.54-1.569-.94-.838-1.574-1.873-1.759-2.189-.184-.316-.02-.487.138-.644.142-.142.316-.37.474-.555.158-.184.21-.316.316-.527.105-.21.053-.395-.026-.553-.08-.158-.713-1.72-.977-2.355-.257-.618-.518-.534-.713-.544l-.607-.01c-.21 0-.553.079-.843.395-.29.316-1.106 1.08-1.106 2.633s1.132 3.054 1.29 3.264c.158.21 2.228 3.4 5.397 4.768.755.325 1.344.52 1.804.666.758.241 1.449.207 1.994.126.608-.09 1.871-.765 2.135-1.504.263-.739.263-1.372.184-1.504-.079-.132-.29-.21-.606-.368z" fill="#fff"/>
                     </svg>
                     {q.label}
                   </a>

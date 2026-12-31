@@ -1,5 +1,6 @@
 import { Shield, Clock, Compass, Quote } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import founderImg from '../assets/Sourav.webp';
 
 function useFadeUp() {
   const ref = useRef<HTMLDivElement>(null);
@@ -172,8 +173,8 @@ export default function About() {
               {/* Founder image */}
               <div className="relative" style={{ minHeight: '380px' }}>
                 <img
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80"
-                  alt="Founder"
+                  src={founderImg}
+                  alt="Sourav Kumar Das Kanungo, Founder"
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                 />
