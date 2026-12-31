@@ -2,27 +2,32 @@ import { useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 
-const galleryItems = [
-  { id: 1,  category: 'wild',      img: 'https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=800&q=80',  title: 'Bengal Tiger, Ranthambore' },
-  { id: 2,  category: 'landscape', img: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80',  title: 'Himalayan Peaks' },
-  { id: 3,  category: 'stay',      img: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&w=800&q=80',  title: 'Premium Room Service' },
-  { id: 4,  category: 'landscape', img: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80',  title: 'Pristine Sea Beach' },
-  { id: 5,  category: 'journey',   img: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=80',  title: 'Luxury Train Travel' },
-  { id: 6,  category: 'stay',      img: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=80',  title: 'Palace Courtyard Dinner' },
-  { id: 7,  category: 'wild',      img: 'https://images.unsplash.com/photo-1561731216-c3a4d99437d5?auto=format&fit=crop&w=800&q=80',  title: 'Wildlife Sanctuary' },
-  { id: 8,  category: 'landscape', img: 'https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=800&q=80',  title: 'Andaman Coastline' },
-  { id: 9,  category: 'journey',   img: 'https://images.unsplash.com/photo-1532105956626-9569c03602f6?auto=format&fit=crop&w=800&q=80',  title: 'Mountain Railways' },
-  { id: 10, category: 'landscape', img: 'https://images.unsplash.com/photo-1555899434-94d1368aa7af?auto=format&fit=crop&w=800&q=80',  title: 'Munnar Tea Gardens' },
-  { id: 11, category: 'stay',      img: 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?auto=format&fit=crop&w=800&q=80',  title: 'Luxury Pool Villa' },
-  { id: 12, category: 'wild',      img: 'https://images.unsplash.com/photo-1575550959106-5a7defe28b56?auto=format&fit=crop&w=800&q=80',  title: 'Leopard Safari' },
-];
+// Every image in src/assets/gallery/<category>/ is picked up automatically.
+// Run `npm run gallery` after adding photos to ../Public/Gallery.
+const imageModules = import.meta.glob<string>('../assets/gallery/*/*.webp', {
+  eager: true,
+  import: 'default',
+});
+
+// Display names for category folders; unlisted folders are title-cased.
+const categoryLabels: Record<string, string> = {
+  simla:   'Shimla',
+  kashmir: 'Kashmir',
+};
+
+const toLabel = (slug: string) =>
+  categoryLabels[slug] ?? slug.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+
+const galleryItems = Object.entries(imageModules)
+  .sort(([a], [b]) => a.localeCompare(b))
+  .map(([file, img], i) => {
+    const category = file.split('/').at(-2)!;
+    return { id: i + 1, category, img, title: toLabel(category) };
+  });
 
 const filters = [
-  { id: 'all',       label: 'All' },
-  { id: 'wild',      label: 'Untamed Wild' },
-  { id: 'stay',      label: 'Heritage & Stays' },
-  { id: 'landscape', label: 'Scenic Landscapes' },
-  { id: 'journey',   label: 'The Journey' },
+  { id: 'all', label: 'All' },
+  ...[...new Set(galleryItems.map(i => i.category))].map(id => ({ id, label: toLabel(id) })),
 ];
 
 export default function Gallery() {
